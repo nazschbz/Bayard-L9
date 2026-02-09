@@ -1,0 +1,136 @@
+Lesson 9 HW (Hotspot + Position + Variation)
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>&lt;model-viewer&gt; template</title>
+    <meta charset="utf-8">
+    <meta name="description" content="&lt;model-viewer&gt; template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <!-- <model-viewer> HTML element -->
+    <model-viewer src="variants test.glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="poster.png" shadow-intensity="1" camera-orbit="-400.9deg 55.88deg 0.213m" field-of-view="30deg" auto-rotate id='gear'>
+
+
+      <button class="Hotspot" slot="hotspot-1" data-position="-0.037415779021829826m 0.014054042448680987m 0.0013194105985193643m" data-normal="0m 0.9999999999999541m -3.0294627932906256e-7m" data-visibility-attribute="visible" onMouseOver="addhotspot1()" onMouseOut="removehotspot1()">
+          <div class="HotspotAnnotation" id="hotspot1" style="visibility:hidden">Blade</div>
+</button>
+
+<button class="Hotspot" slot="hotspot-4" data-position="-0.0008449069289431128m 0.01291222275112595m -0.004080340316261337m" data-normal="0m 0.9999999999999541m -3.0294627932906256e-7m" data-visibility-attribute="visible" onMouseOver="addhotspot4()" onMouseOut="removehotspot4()">
+          <div class="HotspotAnnotation" id="hotspot4" style="visibility:hidden">Handle</div>
+      </button>
+
+<button class="Hotspot" slot="hotspot-5" data-position="0.01675423440852089m 0.0063894053228687455m 0.0172144258084213m" data-normal="0.12168920437907811m 3.006948593293725e-7m 0.9925682533395358m" data-visibility-attribute="visible" onMouseOver="addhotspot5()" onMouseOut="removehotspot5()">
+          <div class="HotspotAnnotation" id="hotspot5" style="visibility:hidden">Snap-Fits</div>
+</button>
+
+<button class="Hotspot" slot="hotspot-7" data-position="0.02577825593487933m 0.010614988363602184m -0.0104394467848373m" data-normal="0.0002006766080781869m 0.9596949941047961m 0.28104355181909924m" data-visibility-attribute="visible" onMouseOver="addhotspot7()" onMouseOut="removehotspot7()">
+          <div class="HotspotAnnotation" id="hotspot7" style="visibility:hidden">Plunger</div>
+</button>
+
+<button class="Hotspot" slot="hotspot-8" data-position="0.046934522587948425m 0.009249461979268491m -0.025140046841188673m" data-normal="0.44721337106843934m 2.7096342363950544e-7m 0.894427303215599m" data-visibility-attribute="visible" onMouseOver="addhotspot8()" onMouseOut="removehotspot8()">
+          <div class="HotspotAnnotation" id="hotspot8" style="visibility:hidden">Ends</div>
+      </button>
+
+
+      <div class="progress-bar hide" slot="progress-bar">
+          <div class="update-bar"></div>
+      </div>
+      <button slot="ar-button" id="ar-button">
+          View in your space
+      </button>
+      <div id="ar-prompt">
+          <img src="ar_hand_prompt.png">
+      </div>
+
+
+</div>
+<div style="position:absolute; bottom:0px; right:100px">
+<button onClick="setOrbit('-46.36deg 59.57deg 0.213m')">Front</button>
+<button onClick="setOrbit('90.54deg 0.0000573deg 0.213m')">Top</button>
+<button onClick="setOrbit('-40.51deg 147.9deg 0.213m')">Bottom</button>
+</div>
+
+
+<div class="controls" style="position:absolute; bottom:0px; left:100px">
+<div>Variant:
+<button onClick="VBtn01()">01</button>
+<button onClick="VBtn02()">02</button>
+<button onClick="VBtn03()">03</button>
+</div>
+
+
+
+    </model-viewer>  
+
+<script>
+  function addhotspot1(){
+  document.getElementById("hotspot1").style.visibility="visible"
+  }
+  function removehotspot1(){
+  document.getElementById("hotspot1").style.visibility="hidden";
+  }
+  </script>
+
+<script>
+  function addhotspot4(){
+  document.getElementById("hotspot4").style.visibility="visible"
+  }
+  function removehotspot4(){
+  document.getElementById("hotspot4").style.visibility="hidden";
+  }
+  </script>
+
+<script>
+  function addhotspot5(){
+  document.getElementById("hotspot5").style.visibility="visible"
+  }
+  function removehotspot5(){
+  document.getElementById("hotspot5").style.visibility="hidden";
+  }
+  </script>
+
+<script>
+  function addhotspot7(){
+  document.getElementById("hotspot7").style.visibility="visible"
+  }
+  function removehotspot7(){
+  document.getElementById("hotspot7").style.visibility="hidden";
+  }
+  </script>
+
+<script>
+  function addhotspot8(){
+  document.getElementById("hotspot8").style.visibility="visible"
+  }
+  function removehotspot8(){
+  document.getElementById("hotspot8").style.visibility="hidden";
+  }
+  </script>
+
+
+<script>
+  function setOrbit(orbit) {
+document.getElementById('gear').cameraOrbit = orbit;
+}
+  </script>
+
+
+<script>
+function VBtn01() {
+document.getElementById('gear').variantName = "V1";}
+function VBtn02() {
+document.getElementById('gear').variantName = "V2";}
+function VBtn03() {
+document.getElementById('gear').variantName = "V3";}
+</script>
+
+
+    <script src="script.js"></script>
+    <!-- Loads <model-viewer> for browsers: -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  </body>
+</html>
